@@ -18,6 +18,15 @@ Chatty MCP leverages your operating system's native TTS capabilities for a light
 
 System TTS is the default option if no other engines are specified.
 
+### Dependencies (Linux)
+
+System TTS on Linux requires `espeak`:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y espeak
+```
+
 ## Kokoro-ONNX
 
 For higher quality, more natural-sounding speech, Chatty MCP integrates with [Kokoro-ONNX](https://github.com/thewh1teagle/kokoro-onnx), an optimized implementation of [Kokoro-TTS](https://huggingface.co/spaces/hexgrad/Kokoro-TTS).
@@ -31,6 +40,21 @@ For higher quality, more natural-sounding speech, Chatty MCP integrates with [Ko
 - **Cross-platform**: Works on macOS, Linux
 
 ### Getting Started with Kokoro
+
+#### Dependencies
+
+Install Kokoro runtime dependencies in the same environment where `chatty-mcp` is installed:
+
+```bash
+pip install kokoro-onnx sounddevice soundfile numpy
+```
+
+On Linux, `sounddevice` also needs PortAudio:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y portaudio19-dev
+```
 
 1. Download the model files:
    ```bash
@@ -59,6 +83,11 @@ For higher quality, more natural-sounding speech, Chatty MCP integrates with [Ko
        }
      }
    }
+   ```
+
+4. Validate Kokoro audio output:
+   ```bash
+   chatty-mcp --test-voice kokoro
    ```
 
 ## Performance Considerations
