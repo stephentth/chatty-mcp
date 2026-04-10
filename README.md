@@ -20,6 +20,6 @@ I don't like extremely long READMEs as documentation, so visit our site for ever
 
 ## Note
 
-For Kokoro ONNX model to work, you must download the Kokoro model and place it in the correct directory. Check the documentation's Speech Engine section for more information.
+For Kokoro ONNX to work, you must download the model files and install audio dependencies (Linux: `espeak`, `portaudio19-dev`) in the environment where `chatty-mcp` runs. Check the Speech Engines docs for the full setup.
 
 *Made with 💖 by folks who believe every computer needs a voice!*

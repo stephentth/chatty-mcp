@@ -40,6 +40,17 @@ options:
                         Test TTS engines with a sample message and exit. Options: kokoro, system, or both.
 ```
 
+## System Dependencies (Linux)
+
+For speech playback on Linux, install these system packages:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y espeak portaudio19-dev
+```
+
+`espeak` is required for system TTS. `portaudio19-dev` is required for Kokoro audio playback via `sounddevice`.
+
 ## Install from Source
 
 If you prefer to install from source:
